@@ -13,6 +13,32 @@ and then updates itself: it checks for a new version at start and every 6 hours,
 in the background and offers **Restart** in the sidebar. The sidebar's **Updates** list
 switches between the Release and Dev channels.
 
+## Cody over Wi-Fi
+
+![The link list in the status bar](images/link-list.png)
+
+The link list at the left of the status bar names every way to Cody: `COM3` is the cable in this PC,
+`COM3 on <computer>` the cable in another computer (see below), and `Wi-Fi <address> · <agent>` a robot
+on the network.
+
+- **Wi-Fi works while Cody runs the agent.** The launcher has no Wi-Fi. Cody's control channel is TCP
+  port 7020; the commands are the same as over USB, except the live log and a few USB-only commands.
+  The channel takes one client at a time.
+- **Which link the app uses.** At its start the app chooses Wi-Fi when Cody answers there within
+  2 seconds (Settings -> **Use Wi-Fi when Cody answers there**), else the cable here or in another
+  computer. When the chosen link fails, the **Check** button next to the list tries the other one.
+- **Robots on the network.** At its start and every minute the app looks for robots in this PC's
+  networks and adds each to the list with its agent's name. A robot marked `· no key` did not take
+  this PC's device key: choose it, and the app asks for its key.
+
+![Settings, Cody over Wi-Fi](images/wifi-settings.png)
+
+Settings -> **Cody over Wi-Fi** shows the same robots in the **Find Cody** table. **Find Cody** looks
+again now, **Use** chooses the selected robot in the link list, and **Add key** asks for its key.
+In the key dialog, **Open key file** reads a key file (`.cody-device-key`, `.cody-device-key.<name>`),
+and **Make new key** gives the robot a new key over its USB cable; the robot's old key then stops
+working on every PC.
+
 ## Cody's cable in another computer
 
 Cody Hub can reach Cody over the USB cable of another Windows PC, over SSH. Settings ->
